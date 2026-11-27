@@ -13,14 +13,14 @@ const searchQuery = ref('');
       <div class="flex items-center space-x-2">
         <button
           type="button"
-          class="w-8 h-8 rounded-full bg-black/70 flex items-center justify-center text-white hover:opacity-80 transition-opacity"
+          class="w-8 h-8 shrink-0 rounded-full bg-black/70 flex items-center justify-center text-white hover:opacity-80 transition-opacity"
           aria-label="Go back"
         >
           <ChevronLeft class="w-5 h-5" />
         </button>
         <button
           type="button"
-          class="w-8 h-8 rounded-full bg-black/70 flex items-center justify-center text-white hover:opacity-80 transition-opacity"
+          class="w-8 h-8 shrink-0 rounded-full bg-black/70 flex items-center justify-center text-white hover:opacity-80 transition-opacity"
           aria-label="Go forward"
         >
           <ChevronRight class="w-5 h-5" />
@@ -34,6 +34,7 @@ const searchQuery = ref('');
           v-model="searchQuery"
           type="text"
           placeholder="What do you want to play?"
+          aria-label="Search"
           class="w-full h-9 pl-9 pr-4 bg-[#242424] text-white text-sm rounded-full placeholder-[#b3b3b3] focus:outline-none focus:ring-2 focus:ring-white transition-all"
         />
       </div>
@@ -47,7 +48,7 @@ const searchQuery = ref('');
       
       <button
         type="button"
-        class="w-8 h-8 rounded-full bg-black/70 flex items-center justify-center text-[#b3b3b3] hover:text-white transition-colors"
+        class="w-8 h-8 shrink-0 rounded-full bg-black/70 flex items-center justify-center text-[#b3b3b3] hover:text-white transition-colors"
         aria-label="Notifications"
       >
         <Bell class="w-4 h-4" />
@@ -55,7 +56,7 @@ const searchQuery = ref('');
 
       <button
         type="button"
-        class="w-8 h-8 rounded-full bg-[#282828] p-0.5 hover:scale-105 transition-transform"
+        class="w-8 h-8 shrink-0 rounded-full bg-[#282828] p-0.5 hover:scale-105 transition-transform"
         aria-label="User profile"
       >
         <div class="w-full h-full rounded-full bg-[#535353] flex items-center justify-center text-white">

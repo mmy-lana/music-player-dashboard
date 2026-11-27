@@ -13,6 +13,10 @@ export function useAudioPlayer() {
   function initAudio() {
     if (!audioElement) {
       audioElement = new Audio();
+
+      // Keep the element in sync with the store from the start (BATCH-05):
+      // the element default of 1.0 would otherwise diverge from the UI's 80%.
+      audioElement.volume = audioStore.isMuted ? 0 : audioStore.volume / 100;
       
       audioElement.addEventListener('timeupdate', () => {
         if (audioElement) {
@@ -27,6 +31,15 @@ export function useAudioPlayer() {
       });
 
       audioElement.addEventListener('ended', handleTrackEnded);
+
+      // Broken-URL fallback: a failed stream must not leave the UI in a
+      // "playing" state against a dead media element (BATCH-05). The element
+      // keeps paused=false after play() on an errored source, so pause it too.
+      audioElement.addEventListener('error', () => {
+        console.warn('Audio failed to load:', audioElement?.src || 'unknown source');
+        audioElement?.pause();
+        audioStore.setPlaying(false);
+      });
     }
   }
 

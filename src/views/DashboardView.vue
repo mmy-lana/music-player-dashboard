@@ -5,6 +5,7 @@ import { useAudioStore } from '@/stores/audioStore';
 import PlaylistTable from '@/components/playlist/PlaylistTable.vue';
 import BaseButton from '@/components/ui/BaseButton.vue';
 import { Play, Pause, Heart, MoreHorizontal } from 'lucide-vue-next';
+import { applyImageFallback } from '@/utils/mediaFallback';
 
 const playlistStore = usePlaylistStore();
 const audioStore = useAudioStore();
@@ -27,6 +28,7 @@ function handleHeaderPlay() {
         :src="playlistStore.currentPlaylist.coverUrl"
         :alt="playlistStore.currentPlaylist.title"
         class="w-48 h-48 md:w-60 md:h-60 rounded shadow-2xl object-cover flex-shrink-0"
+        @error="applyImageFallback"
       />
       
       <div class="flex flex-col space-y-3">

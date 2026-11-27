@@ -29,6 +29,8 @@ A modern, responsive Music Player Web Dashboard built with **Vue 3**, **Tailwind
 
 ## 🚀 Local Setup
 
+**Prerequisites:** [Node.js](https://nodejs.org/) `^20.19.0 || >=22.12.0` (required by Vite 8 / TypeScript 6; see `engines` in `package.json`) and npm.
+
 ```bash
 # Clone the repository
 git clone https://github.com/mmy-lana/music-player-dashboard.git

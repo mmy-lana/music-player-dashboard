@@ -4,13 +4,14 @@ import type { Track } from '@/types';
 import { useAudioStore } from '@/stores/audioStore';
 import { usePlaylistStore } from '@/stores/playlistStore';
 import { Play, Pause, Heart } from 'lucide-vue-next';
+import { applyImageFallback } from '@/utils/mediaFallback';
 
 interface Props {
   track: Track;
   index: number;
 }
 
-const props = defineProps<Props>();
+defineProps<Props>();
 const emit = defineEmits<{
   (e: 'play', track: Track): void;
 }>();
@@ -36,12 +37,12 @@ function formatDuration(seconds: number): string {
     <!-- Track Index / Play Icon -->
     <td class="py-3 px-4 rounded-l-md w-12 text-center">
       <template v-if="audioStore.currentTrack?.id === track.id && audioStore.isPlaying">
-        <button type="button" class="text-[#1ed760] focus:outline-none" aria-label="Pause">
+        <button type="button" class="text-[#1ed760] p-1 focus:outline-none" aria-label="Pause">
           <Pause class="w-4 h-4 fill-current" />
         </button>
       </template>
       <template v-else-if="isHovered">
-        <button type="button" class="text-white hover:scale-110 transition-transform focus:outline-none" aria-label="Play">
+        <button type="button" class="text-white p-1 hover:scale-110 transition-transform focus:outline-none" aria-label="Play">
           <Play class="w-4 h-4 fill-current ml-0.5" />
         </button>
       </template>
@@ -57,7 +58,7 @@ function formatDuration(seconds: number): string {
     <!-- Title & Artist -->
     <td class="py-3 px-4">
       <div class="flex items-center space-x-3">
-        <img :src="track.coverUrl" :alt="track.title" class="w-10 h-10 rounded object-cover flex-shrink-0" />
+        <img :src="track.coverUrl" :alt="track.title" class="w-10 h-10 rounded object-cover flex-shrink-0" @error="applyImageFallback" />
         <div class="flex flex-col overflow-hidden">
           <span
             class="font-medium truncate"
@@ -89,6 +90,7 @@ function formatDuration(seconds: number): string {
           type="button"
           class="transition-opacity p-1 focus:outline-none"
           :class="track.isLiked ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'"
+          :aria-label="track.isLiked ? 'Unlike track' : 'Like track'"
           @click.stop="playlistStore.toggleLikeTrack(track.id)"
         >
           <Heart

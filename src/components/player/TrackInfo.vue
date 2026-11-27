@@ -2,6 +2,7 @@
 import { useAudioStore } from '@/stores/audioStore';
 import { usePlaylistStore } from '@/stores/playlistStore';
 import { Heart } from 'lucide-vue-next';
+import { applyImageFallback } from '@/utils/mediaFallback';
 
 const audioStore = useAudioStore();
 const playlistStore = usePlaylistStore();
@@ -14,6 +15,7 @@ const playlistStore = usePlaylistStore();
         :src="audioStore.currentTrack.coverUrl"
         :alt="audioStore.currentTrack.title"
         class="w-14 h-14 rounded object-cover shadow-md flex-shrink-0"
+        @error="applyImageFallback"
       />
       <div class="flex flex-col justify-center overflow-hidden">
         <span class="text-white text-sm font-semibold truncate hover:underline cursor-pointer">

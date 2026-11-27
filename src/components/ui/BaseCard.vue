@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { applyImageFallback } from '@/utils/mediaFallback';
+
 interface Props {
   title: string;
   subtitle?: string;
@@ -41,6 +43,7 @@ function handlePlayClick(e: MouseEvent) {
         :alt="title"
         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         loading="lazy"
+        @error="applyImageFallback"
       />
       <div v-else class="w-full h-full flex items-center justify-center text-[#727272]">
         <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">

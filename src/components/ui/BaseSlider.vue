@@ -87,7 +87,7 @@ function handleChange(event: Event) {
       :step="step"
       :value="modelValue"
       :disabled="disabled"
-      class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+      class="absolute left-0 right-0 top-1/2 -translate-y-1/2 w-full h-6 opacity-0 cursor-pointer"
       @input="handleInput"
       @change="handleChange"
       @mousedown="isDragging = true"
